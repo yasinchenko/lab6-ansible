@@ -1,0 +1,29 @@
+---
+- name: Обновить кеш apt
+  apt:
+    update_cache: true
+  changed_when: false
+
+- name: Установить nginx
+  apt:
+    name: nginx
+    state: present
+
+- name: Разместить index.html
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+    owner: www-data
+    group: www-data
+    mode: "0644"
+  notify: Перезагрузить nginx (если запущен)
+
+# В контейнере нет systemd: гарантируем, что nginx запущен
+- name: Убедиться, что nginx запущен (без systemd)
+  shell: |
+    if ! pgrep -x nginx >/dev/null; then
+      nginx
+    fi
+  args:
+    executable: /bin/bash
+  changed_when: false

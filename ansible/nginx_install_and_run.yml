@@ -1,0 +1,8 @@
+---
+- name: Установка и запуск NGINX на всех серверах
+  hosts: all_serves
+  become: true
+  gather_facts: false
+
+  roles:
+    - nginx

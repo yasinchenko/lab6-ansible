@@ -1,0 +1,9 @@
+---
+- name: Перезагрузить nginx (если запущен)
+  shell: |
+    if pgrep -x nginx >/dev/null; then
+      nginx -s reload
+    fi
+  args:
+    executable: /bin/bash
+  changed_when: true
